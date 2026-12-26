@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PocketSafe</title>
+<!-- Where the bank's login ends. This page only hands the answer in its address to the app: it sends and stores nothing. -->
+<style>
+:root { --bg: #fbf9fd; --text: #1d1b20; --soft: #5a5662; --main: #5b4b9a; --on: #fff; --line: #cbc5d6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141218; --text: #e8e3ec; --soft: #b5afc0; --main: #cdbdff; --on: #2b1b66; --line: #4a4554; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 26rem; margin: 0 auto; padding: 4rem 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .75rem; }
+p { color: var(--soft); margin: 0 0 1.5rem; }
+a, button { display: block; box-sizing: border-box; width: 100%; padding: .9rem 1rem; border-radius: 1rem; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+a { background: var(--main); color: var(--on); margin-bottom: 2rem; }
+button { background: none; color: var(--text); border: 1px solid var(--line); }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Open this page from your bank's login</h1>
+<p id="text">It has nothing to show on its own.</p>
+<div id="go" hidden>
+<a id="open" href="#">Back to PocketSafe</a>
+<p id="else">If the app doesn't open, copy the address, open PocketSafe, Bank connection, and tap "Didn't come back to the app?".</p>
+<button id="copy" type="button">Copy the address</button>
+</div>
+</main>
+<script>
+(function () {
+  var pt = /^pt/i.test(navigator.language || ""), q = new URLSearchParams(location.search);
+  function set(id, en, port) { document.getElementById(id).textContent = pt ? port : en; }
+  if (pt) document.documentElement.lang = "pt-PT";
+  set("title", "Open this page from your bank's login", "Esta página abre-se a partir do login do banco");
+  set("text", "It has nothing to show on its own.", "Sozinha não tem nada para mostrar.");
+  if (!q.get("code") && !q.get("error")) return;
+  if (q.get("code")) {
+    set("title", "Your bank said yes", "O seu banco autorizou");
+    set("text", "One more tap to finish in the app.", "Falta um toque para acabar na app.");
+  } else {
+    set("title", "The login wasn't finished", "O login não foi concluído");
+    set("text", "Go back to the app and try again.", "Volte à app e tente outra vez.");
+  }
+  set("open", "Back to PocketSafe", "Voltar ao PocketSafe");
+  set("else", "If the app doesn't open, copy the address, open PocketSafe, Bank connection, and tap “Didn't come back to the app?”.",
+    "Se a app não abrir, copie o endereço, abra o PocketSafe, Ligação ao banco, e toque em «Não voltou à app?».");
+  set("copy", "Copy the address", "Copiar o endereço");
+  // names the app, so no other app can take the answer
+  document.getElementById("open").href = "intent://bank?" + q.toString() + "#Intent;scheme=pocketsafe;package=com.pocketsafe;end";
+  document.getElementById("copy").onclick = function () {
+    navigator.clipboard.writeText(location.href).then(function () { set("copy", "Copied", "Copiado"); });
+  };
+  document.getElementById("go").hidden = false;
+})();
+</script>
+</body>
+</html>
