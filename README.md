@@ -12,4 +12,10 @@ Privacy / Privacidade: [PRIVACY.md](PRIVACY.md)
 
 **Código-fonte:** o PocketSafe é uma versão modificada do [Cashew](https://github.com/jameskokoska/Cashew), de James Kokoska, com a licença GPL-3.0. O código da 0.35.1 e das seguintes está no ficheiro `PocketSafe-<versão>-source.zip` de cada versão.
 
-**Support / Apoiar:** [Buy me a coffee / Pagar-me um café](https://buymeacoffee.com/tacs1997)
+## Buy me a coffee / Pagar-me um café
+
+This app is free and has no ads. If you like it, you can buy me a coffee. It's optional and unlocks nothing in the app. The money goes to PocketSafe's developer, not to the author of Cashew.
+
+Esta app é grátis e não tem anúncios. Quem gostar dela pode pagar-me um café. É opcional e não desbloqueia nada na app. O dinheiro vai para quem faz o PocketSafe, não para o autor do Cashew.
+
+<a href="https://buymeacoffee.com/tacs1997"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" alt="Buy me a coffee"></a>
